@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        Search Results
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <h1>
+            📚 Search Results
+        </h1>
+
+        <p>
+            Find the book you want to add.
+        </p>
+
+    </div>
+
+    <div class="results-grid">
+
+        {% for book in books %}
+
+            <div class="result-card">
+
+                {% if book.cover_i %}
+
+                    <img
+                        src="https://covers.openlibrary.org/b/id/{{ book.cover_i }}-M.jpg">
+
+                {% else %}
+
+                    <div class="no-cover">
+
+                        📖
+
+                    </div>
+
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h3>
+
+                        {{ book.title }}
+
+                    </h3>
+
+                    <p>
+
+                        ✍️
+
+                        {% if book.author_name %}
+
+                            {{ book.author_name[0] }}
+
+                        {% else %}
+
+                            Unknown Author
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+
+                        📅
+
+                        {{ book.first_publish_year }}
+
+                    </p>
+
+                    <form action="/add_book_api" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="title"
+                            value="{{ book.title }}">
+
+                        <input
+                            type="hidden"
+                            name="author"
+                            value="{% if book.author_name %}{{ book.author_name[0] }}{% endif %}">
+                        <input
+                            type="hidden"
+                            name="pages"
+                            value="{{ book.number_of_pages_median if book.number_of_pages_median else 0 }}">
+                        <input
+                            type="hidden"
+                            name="cover_url"
+                            value="https://covers.openlibrary.org/b/id/{{ book.cover_i }}-L.jpg">
+
+                        <button class="add-btn">
+
+                            ➕ Add to Library
+
+                        </button>
+
+                    </form>
+                    <form action="/wishlist" method="POST">
+
+                    <input type="hidden"
+                        name="title"
+                        value="{{ book.title }}">
+
+                    <input type="hidden"
+                        name="author"
+                        value="{{ book.author_name[0] if book.author_name else 'Unknown' }}">
+
+                    <input type="hidden"
+                        name="cover_url"
+                        value="{% if book.cover_i %}https://covers.openlibrary.org/b/id/{{ book.cover_i }}-L.jpg{% endif %}">
+                    <input type="hidden"
+                        name="total_pages"
+                        value="{{ book.number_of_pages_median or 0 }}">
+                        
+                    <input type="hidden" name="search_query" value="{{ search_query }}">
+                    <button class="wishlist-btn">
+
+                        ♡ Wishlist
+
+                    </button>
+
+                </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>

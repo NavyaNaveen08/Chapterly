@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Search Book</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <h1>
+            🔍 Discover Your Next Book
+        </h1>
+
+        <p>
+            Search millions of books from
+            Open Library.
+        </p>
+
+    </div>
+
+    <div class="search-container">
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Search books..."
+                required>
+
+            <button type="submit">
+
+                Search
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

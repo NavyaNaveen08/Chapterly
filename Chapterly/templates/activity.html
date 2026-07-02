@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Reading Activity</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <h1>📊 Reading Activity</h1>
+
+        <p>Your daily reading time.</p>
+
+        <a href="/dashboard"
+           class="get-started-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+    <div
+        style="
+        width: 80%;
+        max-width: 900px;
+        margin: 40px auto;
+        ">
+
+        <canvas id="activityChart"></canvas>
+
+    </div>
+
+    <script>
+
+        var dates = JSON.parse(
+            '{{ dates | tojson | safe }}'
+        );
+
+        var minutes = JSON.parse(
+            '{{ minutes | tojson | safe }}'
+        );
+
+        var ctx =
+            document.getElementById(
+                "activityChart"
+            );
+
+        new Chart(ctx, {
+
+            type: "bar",
+
+            data: {
+
+                labels: dates,
+
+                datasets: [
+
+                    {
+
+                        label: "Minutes Read",
+
+                        data: minutes
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        display: true
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

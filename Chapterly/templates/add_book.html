@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Add Book</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Add Book</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Book Title"
+            required>
+
+        <input
+            type="text"
+            name="author"
+            placeholder="Author">
+
+        <input
+            type="number"
+            name="pages"
+            placeholder="Total Pages">
+
+        <button type="submit">
+
+            Add Book
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <h1>Chapterly Dashboard</h1>
+
+        <p>Track your reading journey.</p>
+
+        <a href="/add_book" class="get-started-btn">➕ Add Book</a>
+
+        <a href="/activity" class="get-started-btn">📊 Activity</a>
+
+        <a href="/search_book" class="get-started-btn">🔍 Search Book</a>
+
+        <a href="/goal" class="get-started-btn">🎯 Goal</a>
+
+    </div>
+
+
+    <!-- Continue Reading -->
+
+    {% if continue_book %}
+
+    <div class="continue-card">
+
+        <h2>📖 Continue Reading</h2>
+
+        <div class="continue-content">
+
+            {% if continue_book[6] %}
+
+                <img src="{{ continue_book[6] }}"
+                     class="dashboard-cover">
+
+            {% else %}
+
+                <div class="dashboard-cover no-cover">
+
+                    📚
+
+                </div>
+
+            {% endif %}
+
+            <div>
+
+                <h3>{{ continue_book[1] }}</h3>
+
+                <p>{{ continue_book[2] }}</p>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ continue_book[5] }}%;">
+
+                    </div>
+
+                </div>
+
+                <p>
+
+                    {{ continue_book[3] }}
+                    /
+                    {{ continue_book[4] }}
+                    pages
+
+                </p>
+
+                <a href="/start_reading/{{ continue_book[0] }}"
+                   class="get-started-btn">
+
+                    Continue Reading
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Stats -->
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <h2>📚 Books Added</h2>
+
+            <p>{{ total_books }}</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h2>⏱ Reading Time</h2>
+
+            <p>{{ total_hours }} Hours</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h2>🔥 Streak</h2>
+
+            <p>{{ streak }} Days</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h2>📈 Reading Pace</h2>
+
+            <p>{{ reading_pace }} Pages / Hour</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Goal -->
+
+    <div class="goal-card">
+
+        <h2>🎯 Monthly Goal</h2>
+
+        <p>
+
+            {{ total_pages_read }}
+            /
+            {{ monthly_goal }}
+            pages
+
+        </p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 style="width: {{ goal_progress }}%;">
+
+            </div>
+
+        </div>
+
+        <p>{{ goal_progress }}%</p>
+
+    </div>
+    <div class="insights">
+
+        <h2>📊 Reading Insights</h2>
+
+        <div class="insight-grid">
+
+            <div class="insight-card">
+
+                <h3>📖 Sessions</h3>
+
+                <p>{{ total_sessions }}</p>
+
+            </div>
+
+            <div class="insight-card">
+
+                <h3>⏱ Avg Session</h3>
+
+                <p>{{ avg_session }} mins</p>
+
+            </div>
+
+            <div class="insight-card">
+
+                <h3>📄 Avg Pages</h3>
+
+                <p>{{ avg_pages }}</p>
+
+            </div>
+
+            <div class="insight-card">
+
+                <h3>📚 Longest Book</h3>
+
+                <p>
+
+                    {% if longest_book %}
+
+                        {{ longest_book[0] }}
+
+                        <br>
+
+                        {{ longest_book[1] }} pages
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <div class="insight-card">
+
+            <h3>✍ Favourite Author</h3>
+
+            {% if fav_author %}
+
+                <p>
+
+                    {{ fav_author[0] }}
+
+                </p>
+
+                <small>
+
+                    {{ fav_author[1] }} pages read
+
+                </small>
+
+            {% else %}
+
+                <p>No reading data yet.</p>
+
+            {% endif %}
+
+        </div>
+
+        </div>
+
+    </div>
+        <div class="heatmap-section">
+
+        <h2>🔥 Reading Activity</h2>
+
+        <div class="heatmap-wrapper">
+
+            <div class="month-labels">
+                <span>Jul</span>
+                <span>Aug</span>
+                <span>Sep</span>
+                <span>Oct</span>
+                <span>Nov</span>
+                <span>Dec</span>
+                <span>Jan</span>
+                <span>Feb</span>
+                <span>Mar</span>
+                <span>Apr</span>
+                <span>May</span>
+                <span>Jun</span>
+            </div>
+
+            <div class="heatmap">
+                {% for day in heatmap %}
+                    <div class="heat level{{ day.level }}"
+                        title="{{ day.date }} - {{ day.minutes }} mins">
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="heatmap-legend">
+            Less
+            <div class="heat level0"></div>
+            <div class="heat level1"></div>
+            <div class="heat level2"></div>
+            <div class="heat level3"></div>
+            <div class="heat level4"></div>
+            More
+        </div>
+
+    </div>
+    <div class="wishlist">
+
+        <h2>📚 Wishlist</h2>
+
+        {% if wishlist %}
+
+            {% for book in wishlist %}
+
+                <div class="wishlist-card">
+
+                    {% if book[3] %}
+
+                    <img src="{{ book[3] }}"
+                        class="dashboard-cover">
+
+                {% else %}
+
+                    <div class="dashboard-cover no-cover">
+                        📚
+                    </div>
+
+                {% endif %}
+
+                <div>
+
+                    <h3>{{ book[1] }}</h3>
+
+                    <p>{{ book[2] }}</p>
+
+                    <a href="/start_wishlist/{{ book[0] }}"
+                    class="get-started-btn">
+
+                        📖 Start Reading
+
+                    </a>
+
+                </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <p>No wishlist books yet.</p>
+
+        {% endif %}
+
+        </div>
+
+    <!-- Achievements -->
+
+    <div class="achievements">
+
+        <h2>🏆 Achievements</h2>
+
+        {% if achievements %}
+
+            {% for achievement in achievements %}
+
+                <div class="achievement-card">
+
+                    {{ achievement }}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="achievement-card">
+
+                No achievements unlocked yet.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Currently Reading -->
+
+    <div class="my-books">
+
+        <h2>📚 Currently Reading</h2>
+
+        {% if current_books %}
+
+            {% for book in current_books %}
+
+                <div class="book-card">
+
+                    <div class="book-header">
+
+                        {% if book[6] %}
+
+                            <img src="{{ book[6] }}"
+                                 class="dashboard-cover">
+
+                        {% else %}
+
+                            <div class="dashboard-cover no-cover">
+
+                                📚
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="book-info">
+
+                            <h3>
+
+                                <a href="/book/{{ book[0] }}"
+                                   class="book-link">
+
+                                    {{ book[1] }}
+
+                                </a>
+
+                            </h3>
+
+                            <p>
+
+                                <strong>Author:</strong>
+
+                                {{ book[2] }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        <strong>Progress:</strong>
+
+                        {{ book[3] }}
+                        /
+                        {{ book[4] }}
+                        pages
+
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width: {{ book[5] }}%;">
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        📈 {{ book[5] }}% Complete
+
+                    </p>
+
+                    <p>📖 In Progress</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No books currently being read.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Completed Books -->
+
+    <div class="my-books">
+
+        <h2>✅ Completed Books</h2>
+
+        {% if completed_books %}
+
+            {% for book in completed_books %}
+
+                <div class="book-card">
+
+                    <div class="book-header">
+
+                        {% if book[6] %}
+
+                            <img src="{{ book[6] }}"
+                                 class="dashboard-cover">
+
+                        {% else %}
+
+                            <div class="dashboard-cover no-cover">
+
+                                📚
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="book-info">
+
+                            <h3>
+
+                                <a href="/book/{{ book[0] }}"
+                                   class="book-link">
+
+                                    {{ book[1] }}
+
+                                </a>
+
+                            </h3>
+
+                            <p>
+
+                                <strong>Author:</strong>
+
+                                {{ book[2] }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        <strong>Total Pages:</strong>
+
+                        {{ book[4] }}
+
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:100%;">
+
+                        </div>
+
+                    </div>
+
+                    <p>🏁 100% Complete</p>
+
+                    <p>
+
+                        <span class="completed-book">
+
+                            ✅ Completed
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No completed books yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

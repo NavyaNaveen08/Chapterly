@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Reading Session</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <h1>📖 Reading Session</h1>
+
+        <h2>{{ title }}</h2>
+
+        <p id="timer">
+
+            00:00:00
+
+        </p>
+
+        <button
+            type="button"
+            onclick="startTimer()"
+            id="startBtn">
+
+            ▶ Start Reading
+
+        </button>
+
+        <button onclick="stopTimer()">
+
+            Stop Timer
+
+        </button>
+
+    </div>
+
+    <form id="sessionForm"
+          action="/session_summary/{{ book_id }}"
+          method="POST">
+
+        <input
+            type="hidden"
+            id="minutes_read"
+            name="minutes_read">
+
+    </form>
+
+<script>
+
+let seconds = 0;
+
+let interval;
+
+function startTimer() {
+
+    document.getElementById(
+        "startBtn"
+    ).disabled = true;
+
+    document.getElementById(
+        "startBtn"
+    ).innerHTML = "🟢 Reading...";
+
+    interval = setInterval(function() {
+
+        seconds++;
+
+        let hrs =
+            String(Math.floor(seconds/3600))
+            .padStart(2,"0");
+
+        let mins =
+            String(Math.floor(
+            (seconds%3600)/60))
+            .padStart(2,"0");
+
+        let secs =
+            String(seconds%60)
+            .padStart(2,"0");
+
+        document.getElementById(
+            "timer"
+        ).innerHTML =
+            hrs + ":" +
+            mins + ":" +
+            secs;
+
+    },1000);
+
+}
+
+function stopTimer() {
+
+    clearInterval(interval);
+
+    let minutes =
+        Math.ceil(seconds / 60);
+
+    document.getElementById(
+        "minutes_read"
+    ).value = minutes;
+
+    document.getElementById(
+        "sessionForm"
+    ).submit();
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Session Summary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Session Summary</h1>
+
+    <form
+        action="/save_session/{{ book_id }}"
+        method="POST">
+
+        <label>
+            Minutes Read
+        </label>
+
+        <input
+            type="number"
+            name="minutes_read"
+            value="{{ minutes_read }}"
+            required>
+
+        <label>
+            Current Page
+        </label>
+
+        <input
+            type="number"
+            name="current_page"
+            required>
+
+        <button type="submit">
+
+            Save Session
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

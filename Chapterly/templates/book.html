@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ book[1] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="book-page">
+
+    <div class="book-main">
+
+        {% if book[6] %}
+
+            <img src="{{ book[6] }}"
+                 class="details-cover">
+
+        {% else %}
+
+            <div class="details-cover no-cover">
+
+                📚
+
+            </div>
+
+        {% endif %}
+
+        <div class="details-info">
+
+            <h1>
+
+                {{ book[1] }}
+
+            </h1>
+
+            <h3>
+
+                {{ book[2] }}
+
+            </h3>
+
+            {% if progress == 100 %}
+
+                <span class="completed-book">
+
+                    ✅ Completed
+
+                </span>
+
+            {% else %}
+
+                <span>
+
+                    📖 Currently Reading
+
+                </span>
+
+            {% endif %}
+
+            <h3>
+
+                Reading Progress
+
+            </h3>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill"
+                     style="width: {{ progress }}%;">
+
+                </div>
+
+            </div>
+
+            <p>
+
+                {{ progress }}%
+
+            </p>
+
+            <p>
+
+                {{ book[3] }}
+
+                /
+
+                {{ book[4] }}
+
+                pages
+
+            </p>
+
+            <a href="/start_reading/{{ book[0] }}"
+               class="get-started-btn">
+
+                Continue Reading
+
+            </a>
+
+            <a href="/dashboard"
+               class="get-started-btn">
+
+                ← Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="book-stats">
+
+        <div class="stat-card">
+
+            <h3>
+
+                ⏱ Time Read
+
+            </h3>
+
+            <p>
+
+                {{ total_hours }} hrs
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>
+
+                📅 Sessions
+
+            </h3>
+
+            <p>
+
+                {{ sessions }}
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>
+
+                📖 Pages Left
+
+            </h3>
+
+            <p>
+
+                {{ pages_left }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

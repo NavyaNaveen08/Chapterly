@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Reading Goal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="hero">
+
+    <h1>
+
+        🎯 Monthly Reading Goal
+
+    </h1>
+
+    <form method="POST">
+
+        <input
+            type="number"
+            name="goal"
+            placeholder="Pages this month"
+            required>
+
+        <br><br>
+
+        <button
+            class="get-started-btn">
+
+            Save Goal
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+
+</html>

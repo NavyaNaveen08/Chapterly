@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Save Session</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Save Reading Session</h1>
+
+    <form method="POST">
+
+        <input
+            type="number"
+            name="minutes_read"
+            placeholder="Minutes Read"
+            required>
+
+        <input
+            type="number"
+            name="pages_read"
+            placeholder="Pages Read"
+            required>
+
+        <button type="submit">
+
+            Save Session
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
