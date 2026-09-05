@@ -62,7 +62,6 @@ Unlock achievements as you read, including:
 - HTML
 - CSS
 - Jinja2 Templates
-- JavaScript
 
 ### APIs
 - Open Library Search API
